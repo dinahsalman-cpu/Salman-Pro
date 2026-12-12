@@ -4,8 +4,8 @@
   "description": "Smart CBSE Class 10 Social Science revision",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#214bb9",
-  "theme_color": "#214bb9",
+  "background_color": "#183AB2",
+  "theme_color": "#183AB2",
   "orientation": "portrait",
   "icons": [
     {
