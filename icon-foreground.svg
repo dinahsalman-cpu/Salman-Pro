@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<text x="44" y="355" font-family="Arial,Helvetica,sans-serif" font-size="330" font-weight="800" letter-spacing="-24" fill="#fff">S</text>
-<text x="255" y="293" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="800" letter-spacing="-4" fill="#ffad35">PRO</text>
+  <text x="195" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="290" fill="#FFFFFF" text-anchor="middle">S</text>
+  <text x="368" y="275" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="64" fill="#F59300" text-anchor="middle">PRO</text>
+  <rect x="268" y="395" width="172" height="38" rx="19" ry="19" fill="#FFFFFF" />
+  <text x="354" y="421" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="20" fill="#183AB2" text-anchor="middle" letter-spacing="0.5">SALMAN PRO</text>
 </svg>
