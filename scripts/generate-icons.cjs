@@ -1,0 +1,47 @@
+const fs = require('fs');
+const path = require('path');
+const sharp = require('sharp');
+
+const root = process.cwd();
+const svg = path.join(root, 'icon.svg');
+
+async function webIcons() {
+  const output = path.join(root, 'salman-pro-icon.png');
+  await sharp(svg).resize(512, 512, { fit: 'contain' }).png().toFile(output);
+  const www = path.join(root, 'www');
+  if (fs.existsSync(www)) fs.copyFileSync(output, path.join(www, 'salman-pro-icon.png'));
+}
+
+async function androidIcons() {
+  const res = path.join(root, 'android', 'app', 'src', 'main', 'res');
+  if (!fs.existsSync(res)) throw new Error('Android project not found; run cap add android first.');
+  const sizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+  for (const [density, size] of Object.entries(sizes)) {
+    const dir = path.join(res, 'mipmap-' + density);
+    fs.mkdirSync(dir, { recursive: true });
+    const png = await sharp(svg).resize(size, size, { fit: 'contain' }).png().toBuffer();
+    fs.writeFileSync(path.join(dir, 'ic_launcher.png'), png);
+    fs.writeFileSync(path.join(dir, 'ic_launcher_round.png'), png);
+  }
+  const xxx = path.join(res, 'mipmap-xxxhdpi');
+  const foreground = await sharp({
+    create: { width: 432, height: 432, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
+  }).composite([{ input: await sharp(svg).resize(324, 324, { fit: 'contain' }).png().toBuffer(), left: 54, top: 54 }]).png().toBuffer();
+  fs.writeFileSync(path.join(xxx, 'ic_launcher_foreground.png'), foreground);
+  const values = path.join(res, 'values');
+  fs.mkdirSync(values, { recursive: true });
+  fs.writeFileSync(path.join(values, 'ic_launcher_background.xml'),
+    '<resources><color name="ic_launcher_background">#214BB9</color></resources>');
+  const anydpi = path.join(res, 'mipmap-anydpi-v26');
+  fs.mkdirSync(anydpi, { recursive: true });
+  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
+  fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
+  fs.writeFileSync(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
+}
+
+(async () => {
+  const mode = process.argv[2];
+  if (mode === '--web') await webIcons();
+  else if (mode === '--android') await androidIcons();
+  else throw new Error('Use --web or --android');
+})().catch(err => { console.error(err); process.exit(1); });
