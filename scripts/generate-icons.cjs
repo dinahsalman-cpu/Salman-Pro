@@ -38,7 +38,7 @@ async function androidIcons() {
     '<resources><color name="ic_launcher_background">#214BB9</color></resources>');
   const anydpi = path.join(res, 'mipmap-anydpi-v26');
   fs.mkdirSync(anydpi, { recursive: true });
-  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
+  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
   fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
   fs.writeFileSync(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
 }
