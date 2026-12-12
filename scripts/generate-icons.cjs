@@ -1,15 +1,21 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-
 const root = process.cwd();
-const svg = path.join(root, 'icon.svg');
+const iconSvg = path.join(root, 'icon.svg');
+const logoSvg = path.join(root, 'logo.svg');
+const foregroundSvg = path.join(root, 'icon-foreground.svg');
 
 async function webIcons() {
-  const output = path.join(root, 'salman-pro-icon.png');
-  await sharp(svg).resize(512, 512, { fit: 'contain' }).png().toFile(output);
+  const icon = path.join(root, 'salman-pro-icon.png');
+  const logo = path.join(root, 'salman-pro-logo.png');
+  await sharp(iconSvg).resize(512, 512, { fit: 'contain' }).png().toFile(icon);
+  await sharp(logoSvg).resize(512, 512, { fit: 'contain' }).png().toFile(logo);
   const www = path.join(root, 'www');
-  if (fs.existsSync(www)) fs.copyFileSync(output, path.join(www, 'salman-pro-icon.png'));
+  if (fs.existsSync(www)) {
+    fs.copyFileSync(icon, path.join(www, 'salman-pro-icon.png'));
+    fs.copyFileSync(logo, path.join(www, 'salman-pro-logo.png'));
+  }
 }
 
 async function androidIcons() {
@@ -19,14 +25,12 @@ async function androidIcons() {
   for (const [density, size] of Object.entries(sizes)) {
     const dir = path.join(res, 'mipmap-' + density);
     fs.mkdirSync(dir, { recursive: true });
-    const png = await sharp(svg).resize(size, size, { fit: 'contain' }).png().toBuffer();
+    const png = await sharp(iconSvg).resize(size, size, { fit: 'contain' }).png().toBuffer();
     fs.writeFileSync(path.join(dir, 'ic_launcher.png'), png);
     fs.writeFileSync(path.join(dir, 'ic_launcher_round.png'), png);
   }
   const xxx = path.join(res, 'mipmap-xxxhdpi');
-  const foreground = await sharp({
-    create: { width: 432, height: 432, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
-  }).composite([{ input: await sharp(svg).resize(324, 324, { fit: 'contain' }).png().toBuffer(), left: 54, top: 54 }]).png().toBuffer();
+  const foreground = await sharp(foregroundSvg).resize(432, 432, { fit: 'contain' }).png().toBuffer();
   fs.writeFileSync(path.join(xxx, 'ic_launcher_foreground.png'), foreground);
   const values = path.join(res, 'values');
   fs.mkdirSync(values, { recursive: true });
@@ -34,7 +38,7 @@ async function androidIcons() {
     '<resources><color name="ic_launcher_background">#214BB9</color></resources>');
   const anydpi = path.join(res, 'mipmap-anydpi-v26');
   fs.mkdirSync(anydpi, { recursive: true });
-  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
+  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
   fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
   fs.writeFileSync(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
 }

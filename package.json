@@ -4,7 +4,7 @@
   "private": true,
   "description": "Salman Pro Android wrapper",
   "scripts": {
-    "build:web": "mkdir -p www/data && cp index.html styles.css app.js manifest.webmanifest icon.svg sw.js www/ && cp data/questions.js data/written-qa.js www/data/ && node scripts/generate-icons.cjs --web",
+    "build:web": "mkdir -p www/data && cp index.html styles.css app.js manifest.webmanifest icon.svg logo.svg icon-foreground.svg sw.js www/ && cp data/questions.js data/written-qa.js www/data/ && node scripts/generate-icons.cjs --web",
     "build:android": "npm run build:web && cap add android && node scripts/generate-icons.cjs --android && cap sync android"
   },
   "dependencies": {

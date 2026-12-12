@@ -10,3 +10,21 @@
 /* Salman Pro supplied-logo sizing */
 .brand-mark-image{width:44px;height:44px;object-fit:contain;border-radius:12px;display:block;flex:0 0 44px;}
 .written-guide{display:grid;gap:5px;padding:13px 15px;margin:8px 0 17px;background:#f5f7fc;border:1px solid #e7ebf3;border-radius:10px;color:#69768c;font-size:11px;line-height:1.55}.written-guide b{color:#263754;font-size:12px}.written-subject-group{margin:18px 0 24px}.written-subject-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e9edf4;padding:8px 2px;margin-bottom:12px}.written-subject-heading h3{font:800 16px Manrope;margin:0;color:#1d3156}.written-subject-heading span,.written-chapter-heading span{font-size:10px;color:#8591a4}.written-chapter-group{margin:14px 0 22px;padding:14px;background:#fafbfe;border:1px solid #e8edf5;border-radius:12px}.written-chapter-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.written-chapter-heading h4{font:800 13px Manrope;margin:0;color:#33496d}.written-type-heading{font:800 10px 'DM Sans';letter-spacing:.7px;text-transform:uppercase;color:#5263d9;padding:9px 0 2px}.written-card{margin:9px 0}.written-answer ol{margin:8px 0 0;padding-left:22px}.written-answer li{font-size:12px;line-height:1.75;color:#536178;padding:3px 0}.written-answer p{font-size:12px;line-height:1.8;color:#536178;margin:7px 0}.written-meta span:first-child{color:#526df5;font-weight:800}
+
+/* Chapter library: clear subject sections and numbered chapter cards */
+.chapter-subject-group{margin:18px 0 26px}
+.chapter-subject-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;padding:0 2px 11px;border-bottom:1px solid #e4e9f2}
+.chapter-subject-heading span{display:block;font-size:8px;font-weight:800;letter-spacing:1.3px;color:#8996ad;margin-bottom:4px}
+.chapter-subject-heading h3{font:800 17px Manrope;color:#1d3156;margin:0}
+.chapter-subject-heading>b{font-size:10px;color:#73819a;background:#eef1f8;border-radius:20px;padding:6px 10px;white-space:nowrap}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.chapter-card{width:100%;min-width:0;min-height:148px;padding:16px 17px;border:1px solid #e6ebf3;border-radius:13px;background:#fff;text-align:left;display:flex;flex-direction:column;transition:transform .16s,border-color .16s,box-shadow .16s}
+.chapter-card:hover{border-color:#9eacff;box-shadow:0 10px 24px rgba(42,66,120,.08);transform:translateY(-2px)}
+.chapter-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chapter-number{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#eef1ff;color:#5267e8;font:800 10px Manrope}
+.chapter-card .subject-tag{font-size:8px;letter-spacing:.6px;color:#7886a0}
+.chapter-card>b{font:800 13px/1.45 Manrope;margin:12px 0 5px;color:#243653}
+.chapter-card>small{font-size:10px;color:#8793a7}
+.chapter-card .chapter-foot{margin-top:auto;padding-top:12px;font-size:10px;font-weight:700;color:#5267e8;border-top:1px solid #edf0f5}
+@media(max-width:900px){.chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.chapter-grid{grid-template-columns:1fr}.chapter-card{min-height:132px}.chapter-subject-heading h3{font-size:15px}}
