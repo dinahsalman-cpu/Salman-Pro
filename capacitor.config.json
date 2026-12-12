@@ -1,0 +1,8 @@
+{
+  "appId": "com.salmanpro.app",
+  "appName": "Salman Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
