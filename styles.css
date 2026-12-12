@@ -28,3 +28,6 @@
 .chapter-card .chapter-foot{margin-top:auto;padding-top:12px;font-size:10px;font-weight:700;color:#5267e8;border-top:1px solid #edf0f5}
 @media(max-width:900px){.chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.chapter-grid{grid-template-columns:1fr}.chapter-card{min-height:132px}.chapter-subject-heading h3{font-size:15px}}
+
+/* App name shown prominently at the top of every screen */
+.app-name-heading{font:800 18px Manrope,sans-serif;letter-spacing:-.45px;color:#183AB2;margin:0 0 5px}
