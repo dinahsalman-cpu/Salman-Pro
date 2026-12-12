@@ -13,7 +13,8 @@ on:
       - 'sw.js'
       - 'package.json'
       - 'capacitor.config.json'
-      - 'scripts/**'\n      - '.github/workflows/android-apk.yml'
+      - 'scripts/**'
+      - '.github/workflows/android-apk.yml'
     branches: [main]
 
 permissions:
