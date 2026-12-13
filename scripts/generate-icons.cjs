@@ -46,10 +46,10 @@ async function androidIcons() {
   const manifestPath = path.join(root, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
   if (!fs.existsSync(manifestPath)) throw new Error('AndroidManifest.xml not found after Capacitor project generation.');
   let manifest = fs.readFileSync(manifestPath, 'utf8');
-  if (!/<application\\b[^>]*>/s.test(manifest)) throw new Error('AndroidManifest.xml has no application element.');
-  manifest = manifest.replace(/<application\\b([^>]*)>/s, (match, attrs) => {
+  if (!/<application\b[^>]*>/s.test(manifest)) throw new Error('AndroidManifest.xml has no application element.');
+  manifest = manifest.replace(/<application\b([^>]*)>/s, (match, attrs) => {
     const setAttr = (source, name, value) => {
-      const pattern = new RegExp('\\\\s+' + name + '="[^"]*"');
+      const pattern = new RegExp('\\s+' + name + '="[^"]*"');
       return pattern.test(source) ? source.replace(pattern, ' ' + name + '="' + value + '"') : source + ' ' + name + '="' + value + '"';
     };
     let next = setAttr(attrs, 'android:icon', '@mipmap/ic_launcher');
