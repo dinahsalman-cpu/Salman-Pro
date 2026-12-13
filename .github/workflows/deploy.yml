@@ -1,7 +1,7 @@
 name: Deploy Salman Pro to GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [ios-pwa]
   workflow_dispatch:
 permissions:
   contents: read
