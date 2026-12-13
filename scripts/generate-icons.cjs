@@ -28,10 +28,10 @@ async function androidIcons() {
     const png = await sharp(iconSvg).resize(size, size, { fit: 'contain' }).png().toBuffer();
     fs.writeFileSync(path.join(dir, 'ic_launcher.png'), png);
     fs.writeFileSync(path.join(dir, 'ic_launcher_round.png'), png);
+    // Adaptive launcher foreground uses the Android 108dp safe canvas at each density.
+    const foreground = await sharp(foregroundSvg).resize(Math.round(size * 2.25), Math.round(size * 2.25), { fit: 'contain' }).png().toBuffer();
+    fs.writeFileSync(path.join(dir, 'ic_launcher_foreground.png'), foreground);
   }
-  const xxx = path.join(res, 'mipmap-xxxhdpi');
-  const foreground = await sharp(foregroundSvg).resize(432, 432, { fit: 'contain' }).png().toBuffer();
-  fs.writeFileSync(path.join(xxx, 'ic_launcher_foreground.png'), foreground);
   const values = path.join(res, 'values');
   fs.mkdirSync(values, { recursive: true });
   fs.writeFileSync(path.join(values, 'ic_launcher_background.xml'),
@@ -41,6 +41,22 @@ async function androidIcons() {
   const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
   fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
   fs.writeFileSync(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
+
+  // Explicitly bind the generated launcher resources in the final Android manifest.
+  const manifestPath = path.join(root, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
+  if (!fs.existsSync(manifestPath)) throw new Error('AndroidManifest.xml not found after Capacitor project generation.');
+  let manifest = fs.readFileSync(manifestPath, 'utf8');
+  if (!/<application\\b[^>]*>/s.test(manifest)) throw new Error('AndroidManifest.xml has no application element.');
+  manifest = manifest.replace(/<application\\b([^>]*)>/s, (match, attrs) => {
+    const setAttr = (source, name, value) => {
+      const pattern = new RegExp('\\\\s+' + name + '="[^"]*"');
+      return pattern.test(source) ? source.replace(pattern, ' ' + name + '="' + value + '"') : source + ' ' + name + '="' + value + '"';
+    };
+    let next = setAttr(attrs, 'android:icon', '@mipmap/ic_launcher');
+    next = setAttr(next, 'android:roundIcon', '@mipmap/ic_launcher_round');
+    return '<application' + next + '>';
+  });
+  fs.writeFileSync(manifestPath, manifest);
 }
 
 (async () => {
