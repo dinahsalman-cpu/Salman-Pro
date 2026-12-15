@@ -1,15 +1,15 @@
 {
-  "name": "Salman Pro",
-  "short_name": "Salman Pro",
+  "name": "Salman Plus",
+  "short_name": "Salman Plus",
   "description": "Smart CBSE Class 10 Social Science revision",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#183AB2",
-  "theme_color": "#183AB2",
+  "background_color": "#2446AD",
+  "theme_color": "#2446AD",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./salman-pro-icon.png",
+      "src": "./salman-plus-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
