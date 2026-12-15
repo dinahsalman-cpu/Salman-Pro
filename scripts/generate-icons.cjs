@@ -46,7 +46,7 @@ async function androidIcons() {
   await sharp(iconSvg).resize(256, 256, { fit: 'contain' }).png().toFile(splashLogo);
   const splashColors = path.join(values, 'splash_colors.xml');
   fs.writeFileSync(splashColors,
-    '<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="splash_background">#2446AD</color></resources>');
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="splash_background">#2446AD</color></resources>');
   const splashLayer = `<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
