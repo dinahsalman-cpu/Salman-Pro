@@ -60,7 +60,7 @@ async function androidIcons() {
     });
   };
   styles = patchStyle(styles, 'AppTheme.NoActionBarLaunch', {
-    'android:background': '@drawable/splash'
+    'android:windowBackground': '@drawable/splash'
   });
   fs.writeFileSync(stylesPath, styles);
 
@@ -71,7 +71,7 @@ async function androidIcons() {
   let stylesV31 = fs.existsSync(stylesV31Path)
     ? fs.readFileSync(stylesV31Path, 'utf8')
     : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>';
-  if (!/<style\\s+name="AppTheme.NoActionBarLaunch"/.test(stylesV31)) {
+  if (!/<style\s+name="AppTheme.NoActionBarLaunch"/.test(stylesV31)) {
     stylesV31 = stylesV31.replace('</resources>', '    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n    </style>\n</resources>');
   }
   stylesV31 = patchStyle(stylesV31, 'AppTheme.NoActionBarLaunch', {
