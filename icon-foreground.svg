@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="12" y="12" width="488" height="488" rx="98" fill="#2446AD"/>
-  <text x="218" y="374" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="350" font-weight="700" fill="#FFFFFF">S</text>
-  <path d="M378 166h28v40h40v28h-40v40h-28v-40h-40v-28h40z" fill="#FFA500"/>
-  <rect x="296" y="412" width="170" height="42" rx="21" fill="#FFFFFF"/>
-  <text x="381" y="442" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" fill="#2446AD">CLASS 10</text>
+  <text x="220" y="360" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="310" font-weight="700" fill="#FFFFFF">S</text>
+  <path d="M370 145h30v42h42v30h-42v42h-30v-42h-42v-30h42z" fill="#FFA500"/>
+  <rect x="286" y="390" width="174" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="373" y="420" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="800" fill="#2446AD">CLASS 10</text>
 </svg>
