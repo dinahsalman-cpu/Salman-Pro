@@ -55,7 +55,7 @@ async function androidIcons() {
     </item>
 </layer-list>
 `;
-  fs.writeFileSync(path.join(drawable, 'splash.xml'), splashLayer);
+  fs.writeFileSync(path.join(drawable, 'salman_splash.xml'), splashLayer);
 
   // Apply the branded artwork to the actual Capacitor launch theme.
   const valuesDir = path.join(res, 'values');
@@ -75,7 +75,7 @@ async function androidIcons() {
     });
   };
   styles = patchStyle(styles, 'AppTheme.NoActionBarLaunch', {
-    'android:windowBackground': '@drawable/splash'
+    'android:windowBackground': '@drawable/salman_splash'
   });
   fs.writeFileSync(stylesPath, styles);
 
