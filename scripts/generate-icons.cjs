@@ -7,14 +7,14 @@ const logoSvg = path.join(root, 'logo.svg');
 const foregroundSvg = path.join(root, 'icon-foreground.svg');
 
 async function webIcons() {
-  const icon = path.join(root, 'salman-pro-icon.png');
-  const logo = path.join(root, 'salman-pro-logo.png');
+  const icon = path.join(root, 'salman-plus-icon.png');
+  const logo = path.join(root, 'salman-plus-logo.png');
   await sharp(iconSvg).resize(512, 512, { fit: 'contain' }).png().toFile(icon);
   await sharp(logoSvg).resize(512, 512, { fit: 'contain' }).png().toFile(logo);
   const www = path.join(root, 'www');
   if (fs.existsSync(www)) {
-    fs.copyFileSync(icon, path.join(www, 'salman-pro-icon.png'));
-    fs.copyFileSync(logo, path.join(www, 'salman-pro-logo.png'));
+    fs.copyFileSync(icon, path.join(www, 'salman-plus-icon.png'));
+    fs.copyFileSync(logo, path.join(www, 'salman-plus-logo.png'));
   }
 }
 
@@ -75,7 +75,7 @@ async function androidIcons() {
     stylesV31 = stylesV31.replace('</resources>', '    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n    </style>\n</resources>');
   }
   stylesV31 = patchStyle(stylesV31, 'AppTheme.NoActionBarLaunch', {
-    'windowSplashScreenBackground': '#090e19',
+    'windowSplashScreenBackground': '#2446AD',
     'windowSplashScreenAnimatedIcon': '@drawable/splash',
     'postSplashScreenTheme': '@style/AppTheme.NoActionBar'
   });
