@@ -36,7 +36,7 @@ async function androidIcons() {
   fs.mkdirSync(values, { recursive: true });
   fs.writeFileSync(path.join(values, 'ic_launcher_background.xml'),
     '<resources><color name="ic_launcher_background">#183AB2</color></resources>');
-  const anydpi = path.join(res, 'mipmap-anydpi-v26');
+  // Use the same branded artwork for the native Android launch screen.\n  const drawable = path.join(res, 'drawable');\n  fs.mkdirSync(drawable, { recursive: true });\n  await sharp(iconSvg).resize(512, 512, { fit: 'contain' }).png().toFile(path.join(drawable, 'splash.png'));\n\n  const anydpi = path.join(res, 'mipmap-anydpi-v26');
   fs.mkdirSync(anydpi, { recursive: true });
   const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>';
   fs.writeFileSync(path.join(anydpi, 'ic_launcher.xml'), adaptive);
