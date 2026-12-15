@@ -40,7 +40,22 @@ async function androidIcons() {
   const drawable = path.join(res, 'drawable');
   fs.mkdirSync(drawable, { recursive: true });
 
-  await sharp(iconSvg).resize(512, 512, { fit: 'contain' }).png().toFile(path.join(drawable, 'splash.png'));
+  // Build a centered, density-aware legacy splash and use the same artwork as
+  // the Android 12+ system splash icon. The launcher and splash share icon.svg.
+  const splashLogo = path.join(drawable, 'splash_logo.png');
+  await sharp(iconSvg).resize(256, 256, { fit: 'contain' }).png().toFile(splashLogo);
+  const splashColors = path.join(values, 'splash_colors.xml');
+  fs.writeFileSync(splashColors,
+    '<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="splash_background">#2446AD</color></resources>');
+  const splashLayer = `<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_background" />
+    <item android:width="192dp" android:height="192dp" android:gravity="center">
+        <bitmap android:src="@drawable/splash_logo" android:gravity="fill" />
+    </item>
+</layer-list>
+`;
+  fs.writeFileSync(path.join(drawable, 'splash.xml'), splashLayer);
 
   // Apply the branded artwork to the actual Capacitor launch theme.
   const valuesDir = path.join(res, 'values');
@@ -76,7 +91,7 @@ async function androidIcons() {
   }
   stylesV31 = patchStyle(stylesV31, 'AppTheme.NoActionBarLaunch', {
     'windowSplashScreenBackground': '#2446AD',
-    'windowSplashScreenAnimatedIcon': '@drawable/splash',
+    'windowSplashScreenAnimatedIcon': '@drawable/splash_logo',
     'postSplashScreenTheme': '@style/AppTheme.NoActionBar'
   });
   fs.writeFileSync(stylesV31Path, stylesV31);
