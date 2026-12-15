@@ -54,7 +54,7 @@ async function androidIcons() {
       for (const [name, value] of Object.entries(items)) {
         const item = new RegExp('<item\\s+name="' + name + '">[\\s\\S]*?</item>');
         const markup = '<item name="' + name + '">' + value + '</item>';
-        body = item.test(body) ? body.replace(item, markup) : body + '\\n        ' + markup;
+        body = item.test(body) ? body.replace(item, markup) : body + '\n        ' + markup;
       }
       return open + body + close;
     });
@@ -70,9 +70,9 @@ async function androidIcons() {
   const stylesV31Path = path.join(valuesV31, 'styles.xml');
   let stylesV31 = fs.existsSync(stylesV31Path)
     ? fs.readFileSync(stylesV31Path, 'utf8')
-    : '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n</resources>';
+    : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>';
   if (!/<style\\s+name="AppTheme.NoActionBarLaunch"/.test(stylesV31)) {
-    stylesV31 = stylesV31.replace('</resources>', '    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\\n    </style>\\n</resources>');
+    stylesV31 = stylesV31.replace('</resources>', '    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n    </style>\n</resources>');
   }
   stylesV31 = patchStyle(stylesV31, 'AppTheme.NoActionBarLaunch', {
     'windowSplashScreenBackground': '#090e19',
